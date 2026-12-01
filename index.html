@@ -1,227 +1,278 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nardy Liz Condori Mamani | Portafolio de Ingeniería Informática</title>
-<meta name="description" content="Portafolio profesional de Nardy Liz Condori Mamani, estudiante de Ingeniería Informática en la UPCH.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#10263b;--mut:#51657a;--bg:#f2f6f9;--card:#fff;--line:#d6e0e9;--red:#a3182f;--gold:#e5a823;--teal:#0f6e80;--r:14px}
-@media(prefers-color-scheme:dark){:root{--ink:#e8eff6;--mut:#a3b4c5;--bg:#0c1824;--card:#13283b;--line:#25405a;--red:#ff7b8f;--gold:#f0bb45;--teal:#5cc3d6}}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;font:400 1.02rem/1.65 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.15;margin:0 0 .6em}
-a{color:var(--teal)}img{max-width:100%;display:block}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.w{max-width:1080px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;gap:18px;height:58px}
-nav b{font:800 1.1rem 'Bricolage Grotesque';margin-right:auto;color:var(--red)}
-nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.93rem}nav a:hover{color:var(--red)}
-@media(max-width:760px){nav a{display:none}}
-section{padding:70px 0}section>.w>h2{font-size:clamp(1.7rem,4vw,2.4rem);border-left:6px solid var(--gold);padding-left:14px}
-.lead{color:var(--mut);max-width:62ch}
-.hero{padding:60px 0 50px;background:linear-gradient(120deg,var(--card) 60%,transparent)}
-.hero .w{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:center}
-@media(max-width:760px){.hero .w{grid-template-columns:1fr}.hero img{max-width:240px}}
-.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;letter-spacing:-.02em}
-.hero img{border-radius:var(--r);border-bottom:8px solid var(--red);box-shadow:8px 8px 0 var(--gold);aspect-ratio:3/4;object-fit:cover;width:100%}
-.btn{display:inline-block;padding:10px 20px;border-radius:8px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;border:2px solid var(--red);margin:4px 8px 4px 0;cursor:pointer;font-family:inherit;font-size:1rem}
-.btn.o{background:none;color:var(--red)}
-.path{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0}
-.path span{padding:8px 14px;border:2px solid var(--teal);border-radius:30px;font-weight:600;font-size:.92rem}
-.path span:last-child{border-style:dashed}.path i{color:var(--gold);font-style:normal;font-weight:800}
-.g{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.c{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-.c h3{font-size:1.1rem}.c p{margin:.3em 0}
-.tag{display:inline-block;font-size:.8rem;padding:2px 10px;margin:2px 4px 2px 0;border-radius:20px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
-.tag.k{border-color:var(--teal)}.tag.l{border-style:dashed;color:var(--mut)}
-.ed{background:rgba(229,168,35,.25);padding:0 4px;border-radius:4px}
-.ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font:800 .95rem 'Bricolage Grotesque';color:#fff;margin-bottom:10px}
-.tl{border-left:3px solid var(--teal);padding-left:20px}.tl li{margin-bottom:8px}
-.proj{padding:0;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
-.proj img{height:150px;width:100%;object-fit:cover;background:var(--line)}
-.proj .b{padding:16px;display:flex;flex-direction:column;flex:1}
-.proj:hover{border-color:var(--red)}.proj .more{margin-top:auto;color:var(--red);font-weight:600;padding-top:10px}
-.star{border-color:var(--gold);border-width:2px}
-dialog{width:min(780px,94vw);max-height:90vh;border:none;border-radius:var(--r);padding:0;background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgba(5,15,25,.65)}
-.dh{padding:24px 28px 28px}.dh img{border-radius:10px;margin-bottom:16px;max-height:230px;width:100%;object-fit:cover}
-.x{float:right;font-size:1.5rem;background:none;border:none;color:var(--ink);cursor:pointer}
-.dh h4{margin:18px 0 4px;color:var(--red);font-family:'Bricolage Grotesque'}.dh p{margin:0}
-.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
-.flow span{background:var(--bg);border:1px solid var(--teal);border-radius:8px;padding:6px 10px;font-size:.85rem;font-weight:600}
-.flow i{color:var(--gold);font-style:normal;font-weight:800}
-footer{background:#10263b;color:#dce7f1;padding:36px 0;text-align:center}footer a{color:var(--gold)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081525">
+  <meta name="description" content="Portafolio de Nardy Liz Condori Mamani, estudiante de Ingeniería Informática interesada en análisis de datos, Business Intelligence y soluciones tecnológicas.">
+  <title>Nardy Liz Condori Mamani | Portafolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
-<header><div class="w"><nav aria-label="Principal"><b>NC</b>
-<a href="#acerca">Acerca de mí</a><a href="#profesional">Desarrollo profesional</a><a href="#proyectos">Proyectos</a><a href="#blandas">Competencias blandas</a><a href="#anexos">Anexos</a></nav></div></header>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="#inicio" aria-label="Nardy Condori, inicio">NC<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle-label">Menú</span>
+        <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a href="#acerca">Acerca de mí</a>
+        <a href="#desarrollo">Desarrollo profesional</a>
+        <a href="#proyectos">Proyectos académicos y profesionales</a>
+        <a href="#competencias">Competencias blandas</a>
+        <a href="#anexos">Anexos</a>
+      </nav>
+    </div>
+  </header>
 
-<main>
-<section class="hero" id="inicio"><div class="w">
-<div>
-<h1>Nardy Liz Condori Mamani</h1>
-<p class="lead">Estudiante de Ingeniería Informática en la Universidad Peruana Cayetano Heredia. Aprendo y aplico datos, tecnología e inteligencia artificial en proyectos reales.</p>
-<div class="path" aria-label="Plan de carrera"><span>Ingeniería Informática</span><i>→</i><span>Analista de Datos</span><i>→</i><span>Data Scientist</span></div>
-<a class="btn" href="#proyectos">Ver proyectos</a><a class="btn o" href="#profesional">Ver CV y certificaciones</a>
-</div>
-<img src="img/foto.jpg" alt="Nardy Liz Condori Mamani con bata blanca de la UPCH">
-</div></section>
+  <main>
+    <section class="hero section-shell" id="inicio">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-mark"></span> Ingeniería Informática · UPCH</p>
+          <h1>Nardy Liz<br><span>Condori Mamani</span></h1>
+          <p class="hero-intro">Interesada en el análisis de datos, Business Intelligence y el desarrollo de soluciones tecnológicas con impacto.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#proyectos">Explorar proyectos <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#plan-carrera">Ver plan de carrera</a>
+          </div>
+          <ol class="career-preview" aria-label="Ruta de crecimiento profesional">
+            <li><span>Ahora</span><strong>Ingeniería Informática</strong></li>
+            <li><span>Próximo paso</span><strong>Analista de Datos</strong></li>
+            <li><span>Proyección</span><strong>Data Scientist</strong></li>
+          </ol>
+        </div>
+        <figure class="hero-portrait">
+          <img src="assets/images/profile.jpg" alt="Nardy Liz Condori Mamani">
+          <figcaption><span class="portrait-dot"></span> Datos, tecnología y aprendizaje continuo</figcaption>
+        </figure>
+      </div>
+    </section>
 
-<section id="acerca"><div class="w">
-<h2>Acerca de mí</h2>
-<div class="g">
-<div class="c"><h3>Propósito del portafolio</h3><p>Este portafolio reúne mi formación, mi experiencia en prácticas preprofesionales, mis certificaciones y mis proyectos. Lo presento en el curso Desarrollo Profesional II (C1342, 2026-2) para mostrar cómo he crecido y hacia dónde quiero ir.</p></div>
-<div class="c"><h3>Perfil</h3><p>Tengo formación en programación, bases de datos, análisis de datos, desarrollo web, inteligencia artificial y gestión de proyectos. Busco aplicar lo aprendido en proyectos reales y seguir aprendiendo de forma continua.</p></div>
-<div class="c"><h3>Intereses</h3>
-<span class="tag k">Análisis de datos</span><span class="tag k">Business Intelligence</span><span class="tag k">Ciencia de datos</span><span class="tag k">IA y Machine Learning</span><span class="tag k">Automatización de procesos</span><span class="tag k">Bases de datos</span><span class="tag k">Visualización</span></div>
-</div>
-<div class="g" style="margin-top:18px">
-<div class="c"><h3>Mi plan de carrera</h3>
-<ol class="tl"><li><b>Ahora:</b> Ingeniería Informática y prácticas preprofesionales en la Unidad de Simulación (Facultad de Medicina, UPCH).</li><li><b>Siguiente paso:</b> Analista de Datos, fortaleciendo Business Intelligence.</li><li><b>Meta:</b> Data Scientist, con Machine Learning e inteligencia artificial aplicada.</li></ol>
-<a href="#" class="ed">[EDITAR: enlace a mi PPT del plan de carrera, si deseo compartirlo]</a></div>
-<div class="c"><h3>Pasatiempos e información adicional</h3><p class="ed">[EDITAR: escribe aquí tus pasatiempos, por ejemplo música, deportes, lectura o cocina.]</p></div>
-</div>
-</div></section>
+    <section class="section-shell" id="acerca">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">01 / Perfil</p>
+          <h2>Acerca de mí</h2>
+        </div>
+        <p class="purpose-note"><strong>Propósito del portafolio</strong>Este espacio reúne mi formación, experiencia, proyectos y crecimiento profesional, y muestra cómo aplico la tecnología mientras continúo aprendiendo.</p>
+        <div class="about-layout">
+          <p class="about-lead">Me interesa convertir la información y la tecnología en soluciones útiles para las personas y las organizaciones.</p>
+          <div class="about-copy">
+            <p>Soy estudiante de Ingeniería Informática en la Universidad Peruana Cayetano Heredia, interesada en el análisis de datos, Business Intelligence y el desarrollo de soluciones tecnológicas.</p>
+            <p>Durante mi formación he trabajado en proyectos de programación, bases de datos, inteligencia artificial y visualización de información. En mis prácticas preprofesionales he podido aplicar herramientas tecnológicas en un entorno real y conocer de cerca cómo estas pueden contribuir a mejorar procesos.</p>
+            <p>Me considero organizada, responsable y perseverante. Disfruto aprender, asumir nuevos retos y seguir desarrollando mis habilidades profesionales.</p>
+          </div>
+        </div>
 
-<section id="profesional" style="background:var(--card)"><div class="w">
-<h2>Desarrollo profesional</h2>
-<div class="g">
-<div class="c"><h3>Currículum Vitae</h3><p>CV actualizado y adaptado a un puesto en el área de datos e Ingeniería Informática, con foto profesional.</p>
-<a class="btn" href="cv/CV-Nardy-Condori.pdf" target="_blank" rel="noopener">Abrir CV (PDF)</a><p class="ed">[EDITAR: sube tu CV a la carpeta cv/ con ese nombre]</p></div>
-<div class="c"><h3>LinkedIn</h3><p>Mi perfil profesional con experiencia, formación y habilidades.</p>
-<a class="btn" href="https://www.linkedin.com/in/TU-PERFIL" target="_blank" rel="noopener">Ver LinkedIn</a><p class="ed">[EDITAR: reemplaza TU-PERFIL por tu enlace real]</p></div>
-<div class="c"><h3>GitHub</h3><p>Repositorios de mis proyectos de código.</p>
-<a class="btn" href="https://github.com/TU-USUARIO" target="_blank" rel="noopener">Ver GitHub</a><p class="ed">[EDITAR: reemplaza TU-USUARIO]</p></div>
-</div>
+        <div class="interests-block" id="intereses">
+          <div class="subheading">
+            <span class="eyebrow">En qué me interesa profundizar</span>
+          </div>
+          <ul class="interest-list">
+            <li><span aria-hidden="true">↗</span>Análisis de datos</li>
+            <li><span aria-hidden="true">↗</span>Business Intelligence</li>
+            <li><span aria-hidden="true">↗</span>Ciencia de datos</li>
+            <li><span aria-hidden="true">↗</span>Inteligencia artificial y Machine Learning</li>
+            <li><span aria-hidden="true">↗</span>Bases de datos</li>
+            <li><span aria-hidden="true">↗</span>Automatización</li>
+            <li><span aria-hidden="true">↗</span>Desarrollo de soluciones tecnológicas</li>
+          </ul>
+        </div>
 
-<h3 style="margin-top:44px">Experiencia</h3>
-<div class="c star"><h3>Prácticas preprofesionales · Unidad de Simulación, Facultad de Medicina, UPCH</h3>
-<p><span class="ed">[EDITAR: fecha de inicio – fecha de fin o «actualidad»]</span></p>
-<p>Apoyo en la mejora de procesos, herramientas tecnológicas y gestión de información de la unidad. Trabajo con recopilación y organización de datos, formularios digitales y visualización de indicadores.</p>
-<ul><li>Diseño y desarrollo de formularios digitales con Power Apps y SharePoint.</li><li>Gestión y estructuración de listas de datos de simulaciones académicas.</li><li>Levantamiento, revisión y validación de requerimientos con usuarios.</li><li>Transformación y modelado de datos con Power Query y Power BI, creación y revisión de indicadores, y diseño de dashboards.</li></ul></div>
+        <h3 class="career-plan-heading" id="plan-carrera">Mi plan de carrera</h3>
+        <ol class="career-timeline">
+          <li class="timeline-item is-current">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-period">Etapa actual</div>
+            <div class="timeline-content">
+              <h3>Ingeniería Informática</h3>
+              <p>Formación en la Universidad Peruana Cayetano Heredia, complementada con proyectos académicos y experiencia preprofesional.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-period">Próximo objetivo</div>
+            <div class="timeline-content">
+              <h3>Analista de Datos</h3>
+              <p>Fortalecer mis conocimientos de SQL, Power BI, Python y análisis de datos para transformar información en hallazgos útiles.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-period">Proyección futura</div>
+            <div class="timeline-content">
+              <h3>Data Scientist</h3>
+              <p>Profundizar en estadística, Machine Learning e inteligencia artificial para abordar problemas con modelos basados en datos.</p>
+            </div>
+          </li>
+        </ol>
 
-<h3 style="margin-top:44px">Formación académica</h3>
-<div class="c"><h3>Ingeniería Informática · Universidad Peruana Cayetano Heredia (UPCH)</h3><p>Formación en ingeniería y tecnología con énfasis en programación, bases de datos, análisis de datos, desarrollo web e inteligencia artificial.</p><p class="ed">[EDITAR: ciclo actual o año de ingreso, si deseas mostrarlo]</p></div>
+        <p class="personal-note"><span class="personal-note-label">Un poco más de mí</span>Disfruto la música —incluidos BTS y ATEEZ—, practicar karate y aprender cosas nuevas.</p>
+      </div>
+    </section>
 
-<h3 style="margin-top:44px">Certificaciones y formación complementaria · UNI</h3>
-<div class="g">
-<div class="c"><div class="ic" style="background:#2d6cdf">Py</div><h3>Programación</h3><p>Python Básico e Intermedio con Inteligencia Artificial</p></div>
-<div class="c"><div class="ic" style="background:#1d7a46">Xl</div><h3>Análisis de datos</h3><p>Análisis de Datos con Excel e Inteligencia Artificial</p><p>Excel con Macros e Inteligencia Artificial</p><p>Power BI Básico e Intermedio con Inteligencia Artificial</p></div>
-<div class="c"><div class="ic" style="background:#a3182f">SQL</div><h3>Bases de datos</h3><p>SQL y Bases de Datos 1 con Inteligencia Artificial</p><p>SQL y Bases de Datos 2 con Inteligencia Artificial</p></div>
-<div class="c"><div class="ic" style="background:#0f6e80">Sc</div><h3>Gestión</h3><p>Gestión de Proyectos con Scrum e Inteligencia Artificial</p></div>
-</div>
+    <section class="section-shell section-soft" id="desarrollo">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">02 / Crecimiento</p>
+          <h2>Desarrollo profesional</h2>
+          <p class="section-intro">Experiencia, formación y herramientas que acompañan mi crecimiento profesional.</p>
+        </div>
 
-<h3 style="margin-top:44px">Habilidades técnicas</h3>
-<p class="lead">Las etiquetas con borde sólido son tecnologías que uso con frecuencia en proyectos. Las de borde punteado son tecnologías que conozco y sigo aprendiendo.</p>
-<div class="g">
-<div class="c"><h3>Programación</h3><span class="tag k">Python</span><span class="tag k">JavaScript</span><span class="tag k">HTML</span><span class="tag k">CSS</span></div>
-<div class="c"><h3>Bases de datos</h3><span class="tag k">SQL</span><span class="tag k">MySQL</span><span class="tag k">SQL Server</span><span class="tag k">Consultas y JOIN</span><span class="tag l">Procedimientos almacenados</span><span class="tag l">Vistas</span><span class="tag l">Transacciones</span></div>
-<div class="c"><h3>Análisis y visualización</h3><span class="tag k">Excel</span><span class="tag k">Power BI</span><span class="tag k">Power Query</span><span class="tag k">Modelado de datos</span><span class="tag k">Indicadores</span><span class="tag k">Visualización de datos</span></div>
-<div class="c"><h3>Desarrollo y herramientas</h3><span class="tag k">Power Apps</span><span class="tag k">SharePoint</span><span class="tag k">Git y GitHub</span><span class="tag l">Docker</span><span class="tag l">Selenium (pruebas)</span><span class="tag l">APIs y desarrollo web</span></div>
-<div class="c"><h3>Inteligencia artificial</h3><span class="tag k">Machine Learning</span><span class="tag k">Redes neuronales convolucionales</span><span class="tag l">IA aplicada</span><span class="tag k">Procesamiento de datos</span></div>
-</div>
-</div></section>
+        <div class="resource-grid" aria-label="Perfiles y documentos profesionales">
+          <article class="resource-card">
+            <h3>Currículum Vitae</h3>
+            <p>CV profesional adaptado al área de Ingeniería Informática.</p>
+            <span class="resource-unavailable">El PDF aún no está disponible en los archivos del proyecto.</span>
+          </article>
+          <article class="resource-card">
+            <h3>LinkedIn</h3>
+            <p>Perfil profesional con experiencia, formación y habilidades.</p>
+            <a class="resource-link" href="https://www.linkedin.com/in/nardylizc21651555/" target="_blank" rel="noopener noreferrer">Ver perfil en LinkedIn ↗</a>
+          </article>
+          <article class="resource-card">
+            <h3>GitHub</h3>
+            <p>Proyectos y trabajo relacionado con tecnología.</p>
+            <a class="resource-link" href="https://github.com/nardyliz12" target="_blank" rel="noopener noreferrer">Ver perfil en GitHub ↗</a>
+          </article>
+        </div>
 
-<section id="proyectos"><div class="w">
-<h2>Proyectos académicos y profesionales</h2>
-<p class="lead">Haz clic en un proyecto para ver su contexto, objetivo, solución, mi participación y aprendizajes.</p>
-<div class="g" id="grid" style="margin-top:22px"></div>
-</div></section>
+        <div class="experience-grid">
+          <article class="info-panel">
+            <p class="eyebrow">Experiencia</p>
+            <h3>Prácticas preprofesionales</h3>
+            <p class="panel-subtitle">Unidad de Simulación · Facultad de Medicina, UPCH</p>
+            <p>Apoyo en la mejora de procesos, herramientas tecnológicas y gestión de información de la unidad.</p>
+            <ul class="detail-list">
+              <li>Diseño y desarrollo de formularios digitales con Power Apps y SharePoint.</li>
+              <li>Gestión y estructuración de listas de datos de simulaciones académicas.</li>
+              <li>Levantamiento, revisión y validación de requerimientos con usuarios.</li>
+              <li>Transformación y modelado de datos con Power Query y Power BI; creación y revisión de indicadores y dashboards.</li>
+            </ul>
+          </article>
+          <article class="info-panel">
+            <p class="eyebrow">Formación</p>
+            <h3>Ingeniería Informática</h3>
+            <p class="panel-subtitle">Universidad Peruana Cayetano Heredia (UPCH)</p>
+            <p>Formación en ingeniería y tecnología con énfasis en programación, bases de datos, análisis de datos, desarrollo web e inteligencia artificial.</p>
+            <div class="panel-divider"></div>
+            <h4>Formación complementaria · UNI</h4>
+            <ul class="detail-list compact-list">
+              <li>Python Básico e Intermedio con Inteligencia Artificial.</li>
+              <li>Análisis de Datos con Excel e Inteligencia Artificial.</li>
+              <li>Excel con Macros e Inteligencia Artificial.</li>
+              <li>Power BI Básico e Intermedio con Inteligencia Artificial.</li>
+              <li>SQL y Bases de Datos 1 y 2 con Inteligencia Artificial.</li>
+              <li>Gestión de Proyectos con Scrum e Inteligencia Artificial.</li>
+            </ul>
+          </article>
+        </div>
 
-<section id="blandas" style="background:var(--card)"><div class="w">
-<h2>Competencias blandas</h2>
-<div class="g">
-<div class="c"><h3>Trabajo en equipo</h3><p>He trabajado en equipos de proyecto donde cada integrante asumía una parte. Aprendí a acordar tareas, revisar el trabajo de otros y integrar resultados.</p></div>
-<div class="c"><h3>Comunicación con usuarios</h3><p>En mis prácticas participo en el levantamiento y validación de requerimientos. Esto me enseñó a escuchar necesidades y traducirlas a soluciones claras.</p></div>
-<div class="c"><h3>Gestión del tiempo</h3><p>Combino clases, proyectos y prácticas. Planificar por entregas y priorizar tareas me ayuda a cumplir plazos.</p></div>
-<div class="c"><h3>Aprendizaje continuo</h3><p>Complemento mi carrera con cursos de Python, SQL, Power BI, Excel y Scrum, y aplico lo aprendido en proyectos.</p></div>
-</div>
-<div class="c star" style="margin-top:18px"><h3>Ejemplo práctico</h3><p class="ed">[EDITAR: describe una situación real en la que aplicaste una de estas competencias: contexto, qué hiciste y qué aprendiste. Por ejemplo, un proyecto del curso o una tarea de tus prácticas.]</p></div>
-</div></section>
+        <div class="section-heading">
+          <p class="eyebrow">Herramientas</p>
+          <h2>Habilidades técnicas</h2>
+          <p class="section-intro">Tecnologías que aplico y otras que continúo explorando en mis proyectos.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-group">
+            <h3>Programación</h3>
+            <div class="skill-tags"><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
+          </article>
+          <article class="skill-group">
+            <h3>Bases de datos</h3>
+            <div class="skill-tags"><span>SQL</span><span>MySQL</span><span>SQL Server</span><span>Consultas y JOIN</span><span class="learning">Procedimientos almacenados</span><span class="learning">Vistas</span><span class="learning">Transacciones</span></div>
+          </article>
+          <article class="skill-group">
+            <h3>Análisis y visualización</h3>
+            <div class="skill-tags"><span>Excel</span><span>Power BI</span><span>Power Query</span><span>Modelado de datos</span><span>Indicadores</span><span>Visualización de datos</span></div>
+          </article>
+          <article class="skill-group">
+            <h3>Desarrollo y herramientas</h3>
+            <div class="skill-tags"><span>Power Apps</span><span>SharePoint</span><span>Git y GitHub</span><span>Pruebas funcionales de sistemas web</span><span class="learning">Docker</span><span class="learning">Selenium</span><span class="learning">APIs y desarrollo web</span></div>
+          </article>
+          <article class="skill-group">
+            <h3>Inteligencia artificial</h3>
+            <div class="skill-tags"><span>Machine Learning</span><span>Redes neuronales convolucionales</span><span class="learning">IA aplicada</span><span>Procesamiento de datos</span></div>
+          </article>
+        </div>
+        <p class="skill-key"><span class="key-solid"></span> Uso frecuente <span class="key-dashed"></span> En desarrollo</p>
+      </div>
+    </section>
 
-<section id="anexos"><div class="w">
-<h2>Anexos</h2>
-<div class="g">
-<div class="c"><h3>Testimonios (opcional)</h3><p class="ed">[EDITAR: agrega un testimonio breve de un compañero o mentor, con su nombre y cargo, o elimina esta tarjeta.]</p></div>
-<div class="c"><h3>Reconocimientos adicionales</h3><p class="ed">[EDITAR: agrega premios, participaciones o reconocimientos, o elimina esta tarjeta.]</p></div>
-</div></div></section>
-</main>
+    <section class="section-shell section-soft" id="proyectos">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">03 / Trabajo seleccionado</p>
+          <h2>Proyectos académicos y profesionales</h2>
+          <p class="section-intro">Una selección de proyectos académicos y profesionales. Abre cada uno para conocer su contexto, objetivo y solución.</p>
+        </div>
+        <div class="projects-grid" id="project-grid"></div>
+      </div>
+    </section>
 
-<footer><div class="w"><p><b>Nardy Liz Condori Mamani</b> · Ingeniería Informática, UPCH</p><p>Portafolio del curso Desarrollo Profesional II (C1342), 2026-2 · <a href="#inicio">Volver arriba</a></p></div></footer>
+    <section class="section-shell" id="competencias">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">04 / Forma de trabajar</p>
+          <h2>Competencias blandas</h2>
+        </div>
+        <div class="strengths-grid">
+          <article><span class="strength-number">01</span><h3>Trabajo en equipo</h3><p>He trabajado en equipos de proyecto donde cada integrante asumía una parte. Aprendí a acordar tareas, revisar el trabajo de otros e integrar resultados.</p></article>
+          <article><span class="strength-number">02</span><h3>Comunicación con usuarios</h3><p>En mis prácticas participo en el levantamiento y validación de requerimientos. Esto me enseñó a escuchar necesidades y traducirlas en soluciones claras.</p></article>
+          <article><span class="strength-number">03</span><h3>Gestión del tiempo</h3><p>Combino clases, proyectos y prácticas. Planificar por entregas y priorizar tareas me ayuda a cumplir plazos.</p></article>
+          <article><span class="strength-number">04</span><h3>Aprendizaje continuo</h3><p>Complemento mi carrera con cursos de Python, SQL, Power BI, Excel y Scrum, y aplico lo aprendido en proyectos.</p></article>
+        </div>
+        <div class="soft-example">
+          <h3>Ejemplo práctico</h3>
+          <p>En mis prácticas en la Unidad de Simulación, conversar con usuarios, validar requerimientos y organizar información me ha permitido contribuir a formularios y reportes más claros. Esta experiencia ha fortalecido mi comunicación, responsabilidad y colaboración.</p>
+        </div>
+      </div>
+    </section>
 
-<dialog id="dlg" aria-labelledby="dt"><div class="dh" id="dbody"></div></dialog>
+    <section class="section-shell section-soft" id="anexos">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">05 / Material complementario</p>
+          <h2>Anexos</h2>
+          <p class="section-intro">Material adicional para complementar la experiencia y los proyectos presentados.</p>
+        </div>
+        <div class="annex-grid">
+          <article class="annex-card">
+            <h3>Testimonios (opcionales)</h3>
+            <p>Espacio para incorporar recomendaciones de compañeros o mentores, con su autorización.</p>
+          </article>
+          <article class="annex-card">
+            <h3>Reconocimientos adicionales</h3>
+            <p>Espacio para añadir reconocimientos, constancias u otros logros cuando corresponda.</p>
+          </article>
+          <article class="annex-card">
+            <h3>Evidencias de proyectos</h3>
+            <p>Las imágenes y descripciones de los proyectos se encuentran en la sección correspondiente.</p>
+            <a href="#proyectos">Explorar proyectos ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<script>
-const P=[
-{id:"sim",star:1,img:"",t:"Sistema de gestión y visualización de información de la Unidad de Simulación",cat:"Business Intelligence",
-s:"Registro, seguimiento y análisis de las actividades de simulación académica de la UPCH.",
-ctx:"Proyecto de mejora tecnológica de los procesos de gestión de información de la Unidad de Simulación de la UPCH, desarrollado durante mis prácticas preprofesionales.",
-need:"La información de simulaciones, facultades, cursos, docentes, asesores, salas y actividades proviene de distintos registros y fuentes, lo que dificulta su seguimiento y consulta.",
-obj:"Organizar y facilitar el registro, seguimiento, consulta y análisis de la información de las actividades de simulación académica.",
-sol:"La solución usa listas de SharePoint como fuentes de datos, formularios digitales para registrar información y Power BI para visualizar indicadores que apoyen la toma de decisiones.",
-part:"Análisis de requerimientos, organización de datos, desarrollo y mejora de herramientas, diseño de formularios y planteamiento de dashboards.",
-tech:["Power Apps","SharePoint","Power BI","Power Query","Modelado de datos","DAX","Formularios digitales"],
-flow:["SharePoint (fuentes de datos)","Power Query (transformación)","Modelo de datos","DAX e indicadores","Power BI (dashboard)","Usuarios"],
-dev:"[EDITAR: lista las funcionalidades que ya están desarrolladas]",prog:"[EDITAR: lista las funcionalidades en desarrollo o mejora en curso]",
-learn:"Aprendí a convertir requerimientos de usuarios en un modelo de datos ordenado y en indicadores que se puedan interpretar con facilidad."},
-{id:"ret",img:"img/retinopatia.jpg",t:"Clasificación de imágenes para la detección de retinopatías diabéticas con Machine Learning",cat:"Machine Learning",
-s:"Visión computacional con redes neuronales convolucionales para clasificar imágenes de retina.",
-ctx:"Proyecto de visión computacional que aplica Machine Learning al apoyo del diagnóstico médico.",
-need:"La detección temprana de complicaciones visuales por diabetes requiere herramientas que ayuden a identificar signos de retinopatía en imágenes de retina.",
-obj:"Entrenar modelos que distingan imágenes de retina sin signos de la enfermedad de aquellas con retinopatía diabética en distintos niveles.",
-sol:"Con un dataset de Kaggle se entrenaron modelos de clasificación basados en redes neuronales convolucionales (CNN). El resultado demuestra el potencial del Deep Learning para apoyar el diagnóstico médico.",
-part:"[EDITAR: describe tu participación específica en el proyecto]",tech:["Python","TensorFlow","CNN","Kaggle"],
-learn:"Conecté conocimientos de Machine Learning con la medicina y vi cómo el Deep Learning puede apoyar la detección temprana."},
-{id:"air",img:"img/airvibe.jpg",t:"AIRVIBE: sistema integrado de monitoreo de calidad del aire",cat:"IoT",
-s:"Prototipo de dispositivo que mide la calidad del aire en tiempo real y emite alertas.",
-ctx:"Proyecto del curso Proyectos de Ingeniería Informática I, alineado con el Objetivo de Desarrollo Sostenible 13 (acción por el clima).",
-need:"Los ciudadanos y las autoridades locales necesitan información clara sobre la contaminación para tomar decisiones que mejoren el entorno.",
-obj:"Brindar datos ambientales claros y apoyar la toma de decisiones frente a niveles altos de contaminación.",
-sol:"Un prototipo que mide monóxido de carbono, material particulado PM10 y PM2.5 y nivel de ruido. Los datos se consultan en una interfaz web y el sistema emite alertas cuando los niveles son altos.",
-part:"[EDITAR: describe tu participación específica en el proyecto]",tech:["Arduino","IoT","Web","ODS 13"],
-learn:"[EDITAR: agrega tus aprendizajes]"},
-{id:"aje",img:"img/ajedrez.jpg",t:"Sistema multi-agente de ajedrez con aprendizaje por refuerzo profundo",cat:"Deep Learning",
-s:"Agentes inteligentes que aprenden a jugar ajedrez con Proximal Policy Optimization (PPO).",
-ctx:"Proyecto de inteligencia artificial centrado en el aprendizaje por refuerzo profundo.",
-need:"Entrenar agentes capaces de mejorar su desempeño de forma autónoma en un entorno con reglas complejas como el ajedrez.",
-obj:"Crear un entorno de ajedrez y aplicar PPO para entrenar agentes que aprendan por refuerzo.",
-sol:"Se implementaron dos enfoques. En Double Agent, dos agentes con redes neuronales independientes compiten y mejoran sus estrategias. En Single Agent, un solo agente aprende con ambos colores y optimiza los recursos computacionales.",
-part:"[EDITAR: describe tu participación específica en el proyecto]",tech:["Python","PyTorch","PPO","RL"],
-learn:"[EDITAR: agrega tus aprendizajes]"},
-{id:"tiny",img:"img/tinyml.jpg",t:"Sistema inteligente para la detección de fugas de agua con TinyML",cat:"TinyML",
-s:"Detección temprana de fugas de agua con Machine Learning en hardware embebido.",
-ctx:"Proyecto del curso Fundamentos de Diseño, alineado con el Objetivo de Desarrollo Sostenible 6 (agua limpia y saneamiento).",
-need:"La escasez hídrica en el Perú exige identificar fugas de forma temprana para cuidar los recursos hídricos.",
-obj:"Desarrollar un sistema que identifique fugas de agua y contribuya a optimizar el uso del agua.",
-sol:"Se usó Edge Impulse para entrenar y desplegar modelos de Machine Learning en hardware embebido, lo que permite detectar fugas de manera temprana.",
-part:"[EDITAR: describe tu participación específica en el proyecto]",tech:["TinyML","Edge Impulse","IoT","ODS 6"],
-learn:"[EDITAR: agrega tus aprendizajes]"},
-{id:"bot",img:"img/chatbot.jpg",t:"Chatbot de orientación académica para estudiantes de Ingeniería Informática con OpenAI",cat:"NLP",
-s:"Chatbot que ayuda a los estudiantes a elegir su especialidad, disponible en Telegram.",
-ctx:"Proyecto del curso Procesamiento de Lenguaje Natural.",
-need:"Los estudiantes de Ingeniería Informática necesitan orientación para elegir su especialidad.",
-obj:"Desarrollar una herramienta conversacional que facilite el acceso a información y orientación sobre la carrera.",
-sol:"Se diseñó una base de datos con experiencia y recomendaciones de profesores y se integró la API de OpenAI para generar respuestas personalizadas. El chatbot se conectó a Telegram para usarlo desde el teléfono. El objetivo inicial era vincularlo con WhatsApp, pero los permisos de Meta no lo permitieron.",
-part:"[EDITAR: describe tu participación específica en el proyecto]",tech:["OpenAI","NLP","Telegram","Python"],
-learn:"Aprendí a integrar una API de lenguaje con una base de conocimiento y a adaptar la solución cuando una plataforma impone restricciones."}
-];
-const g=document.getElementById('grid'),d=document.getElementById('dlg'),b=document.getElementById('dbody');
-const ed=t=>t.startsWith('[EDITAR')?'<span class="ed">'+t+'</span>':t;
-P.forEach(p=>{const e=document.createElement('button');e.className='c proj'+(p.star?' star':'');
-e.innerHTML=(p.img?'<img src="'+p.img+'" alt="Portada del proyecto: '+p.t+'">':'<div style="height:150px;background:linear-gradient(120deg,#0f6e80,#a3182f);display:grid;place-items:center;color:#fff;font:700 .95rem Figtree;padding:12px;text-align:center">SharePoint → Power Query → Power BI</div>')+'<div class="b"><span class="tag k" style="align-self:flex-start">'+p.cat+'</span><h3>'+p.t+'</h3><p>'+p.s+'</p><div>'+p.tech.map(x=>'<span class="tag">'+x+'</span>').join('')+'</div><span class="more">Ver caso de estudio</span></div>';
-e.onclick=()=>{b.innerHTML='<button class="x" aria-label="Cerrar" onclick="dlg.close()">×</button>'+(p.img?'<img src="'+p.img+'" alt="">':'')+'<h3 id="dt">'+p.t+'</h3>'
-+[['Contexto',p.ctx],['Problema o necesidad',p.need],['Objetivo',p.obj],['Solución',p.sol],['Mi participación',p.part]].map(r=>'<h4>'+r[0]+'</h4><p>'+ed(r[1])+'</p>').join('')
-+(p.flow?'<h4>Arquitectura</h4><div class="flow">'+p.flow.map(f=>'<span>'+f+'</span>').join('<i>→</i>')+'</div><h4>Funcionalidades desarrolladas</h4><p>'+ed(p.dev)+'</p><h4>Funcionalidades en proceso</h4><p>'+ed(p.prog)+'</p>':'')
-+'<h4>Tecnologías</h4><p>'+p.tech.map(x=>'<span class="tag k">'+x+'</span>').join('')+'</p><h4>Aprendizajes</h4><p>'+ed(p.learn)+'</p>'
-+'<h4>Enlaces</h4><p><span class="ed">[EDITAR: enlace a GitHub o demo, si existe]</span></p>';d.showModal()};
-g.appendChild(e)});
-d.addEventListener('click',e=>{if(e.target===d)d.close()});
-</script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="wordmark footer-wordmark" href="#inicio">NC<span>.</span></a>
+        <p>Nardy Liz Condori Mamani · Ingeniería Informática, UPCH</p>
+      </div>
+      <a class="back-to-top" href="#inicio">Volver al inicio <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-content" id="dialog-content"></div>
+  </dialog>
 </body>
 </html>
