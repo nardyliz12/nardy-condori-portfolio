@@ -1107,6 +1107,10 @@ h4 {
     scroll-padding-top: 72px;
   }
 
+  .resource-card .document-open {
+    width: 100%;
+  }
+
   .container {
     width: min(100% - 36px, 560px);
   }

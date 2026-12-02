@@ -185,7 +185,7 @@ projectDialog.addEventListener("click", (event) => {
   if (event.target === projectDialog) projectDialog.close();
 });
 
-document.querySelectorAll(".document-open").forEach((button) => {
+document.querySelectorAll(".document-open[data-document-url]").forEach((button) => {
   button.addEventListener("click", () => {
     const { documentUrl, documentTitle } = button.dataset;
     documentDialogTitle.textContent = documentTitle;
