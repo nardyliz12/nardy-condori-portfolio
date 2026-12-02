@@ -2,7 +2,7 @@ const projects = [
   {
     title: "Sistema de gestión y visualización de información de la Unidad de Simulación",
     category: "Business Intelligence",
-    image: "",
+    image: "assets/images/power apps.png",
     summary: "Registro, seguimiento y análisis de las actividades de simulación académica de la UPCH.",
     context: "Proyecto de mejora tecnológica de los procesos de gestión de información de la Unidad de Simulación de la UPCH, desarrollado durante mis prácticas preprofesionales.",
     challenge: "La información de simulaciones, facultades, cursos, docentes, asesores, salas y actividades proviene de distintos registros y fuentes, lo que dificulta su seguimiento y consulta.",
@@ -23,7 +23,7 @@ const projects = [
   {
     title: "Clasificación de imágenes para la detección de retinopatías diabéticas",
     category: "Machine Learning",
-    image: "assets/images/projects/retinopatia.jpg",
+    image: "assets/images/machine.png",
     summary: "Visión computacional con redes neuronales convolucionales para clasificar imágenes de retina.",
     context: "Proyecto de visión computacional que aplica Machine Learning al apoyo del diagnóstico médico.",
     challenge: "La detección temprana de complicaciones visuales por diabetes requiere herramientas que ayuden a identificar signos de retinopatía en imágenes de retina.",
@@ -35,7 +35,7 @@ const projects = [
   {
     title: "AIRVIBE: sistema integrado de monitoreo de calidad del aire",
     category: "IoT",
-    image: "assets/images/projects/airvibe.jpg",
+    image: "assets/images/airvibe.png",
     summary: "Prototipo que mide la calidad del aire en tiempo real y emite alertas.",
     context: "Proyecto del curso Proyectos de Ingeniería Informática I, alineado con el Objetivo de Desarrollo Sostenible 13: acción por el clima.",
     challenge: "Los ciudadanos y las autoridades locales necesitan información clara sobre la contaminación para tomar decisiones que mejoren el entorno.",
@@ -46,7 +46,7 @@ const projects = [
   {
     title: "Sistema multi-agente de ajedrez con aprendizaje por refuerzo profundo",
     category: "Deep Learning",
-    image: "assets/images/projects/ajedrez.jpg",
+    image: "assets/images/multiagente.jpg",
     summary: "Agentes que aprenden a jugar ajedrez con Proximal Policy Optimization (PPO).",
     context: "Proyecto de inteligencia artificial centrado en el aprendizaje por refuerzo profundo.",
     challenge: "Entrenar agentes capaces de mejorar su desempeño de forma autónoma en un entorno con reglas complejas como el ajedrez.",
@@ -57,7 +57,7 @@ const projects = [
   {
     title: "Sistema inteligente para la detección de fugas de agua con TinyML",
     category: "TinyML",
-    image: "assets/images/projects/tinyml.jpg",
+    image: "assets/images/ambienttech.jpg",
     summary: "Detección temprana de fugas de agua con Machine Learning en hardware embebido.",
     context: "Proyecto del curso Fundamentos de Diseño, alineado con el Objetivo de Desarrollo Sostenible 6: agua limpia y saneamiento.",
     challenge: "La escasez hídrica en el Perú exige identificar fugas de forma temprana para cuidar los recursos hídricos.",
@@ -68,7 +68,7 @@ const projects = [
   {
     title: "Chatbot de orientación académica con OpenAI",
     category: "Procesamiento de lenguaje natural",
-    image: "assets/images/projects/chatbot.jpg",
+    image: "assets/images/Chatbot.png",
     summary: "Chatbot de orientación para estudiantes de Ingeniería Informática, disponible en Telegram.",
     context: "Proyecto del curso Procesamiento de Lenguaje Natural.",
     challenge: "Los estudiantes de Ingeniería Informática necesitan orientación para elegir su especialidad.",
@@ -84,6 +84,10 @@ const projectDialog = document.querySelector("#project-dialog");
 const dialogContent = document.querySelector("#dialog-content");
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector("#site-nav");
+const documentDialog = document.querySelector("#document-dialog");
+const documentDialogTitle = document.querySelector("#document-dialog-title");
+const documentDialogClose = document.querySelector("#document-dialog-close");
+const documentPreview = document.querySelector("#document-preview");
 
 function createElement(tagName, className, text) {
   const element = document.createElement(tagName);
@@ -105,15 +109,11 @@ function renderProjectCard(project) {
   card.type = "button";
   card.setAttribute("aria-label", `Ver caso de estudio: ${project.title}`);
 
-  if (project.image) {
-    const image = createElement("img");
-    image.src = project.image;
-    image.alt = `Imagen del proyecto ${project.title}`;
-    image.loading = "lazy";
-    card.append(image);
-  } else {
-    card.append(createElement("div", "project-cover", "SharePoint · Power Query · Power BI"));
-  }
+  const image = createElement("img");
+  image.src = project.image;
+  image.alt = `Imagen del proyecto ${project.title}`;
+  image.loading = "lazy";
+  card.append(image);
 
   const body = createElement("div", "project-card-body");
   body.append(createElement("span", "project-category", project.category));
@@ -148,12 +148,10 @@ function openProject(project) {
   topline.append(headingGroup, closeButton);
   dialogContent.append(topline);
 
-  if (project.image) {
-    const image = createElement("img", "dialog-project-image");
-    image.src = project.image;
-    image.alt = `Imagen del proyecto ${project.title}`;
-    dialogContent.append(image);
-  }
+  const image = createElement("img", "dialog-project-image");
+  image.src = project.image;
+  image.alt = `Imagen del proyecto ${project.title}`;
+  dialogContent.append(image);
 
   appendDetail(dialogContent, "Contexto", project.context);
   appendDetail(dialogContent, "Necesidad", project.challenge);
@@ -183,6 +181,30 @@ function openProject(project) {
 
 projects.forEach((project) => projectGrid.append(renderProjectCard(project)));
 
+projectDialog.addEventListener("click", (event) => {
+  if (event.target === projectDialog) projectDialog.close();
+});
+
+document.querySelectorAll(".document-open").forEach((button) => {
+  button.addEventListener("click", () => {
+    const { documentUrl, documentTitle } = button.dataset;
+    documentDialogTitle.textContent = documentTitle;
+    documentPreview.src = documentUrl;
+    documentDialog.showModal();
+    documentDialogClose.focus();
+  });
+});
+
+documentDialogClose.addEventListener("click", () => documentDialog.close());
+
+documentDialog.addEventListener("click", (event) => {
+  if (event.target === documentDialog) documentDialog.close();
+});
+
+documentDialog.addEventListener("close", () => {
+  documentPreview.src = "about:blank";
+});
+
 menuToggle.addEventListener("click", () => {
   const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
   menuToggle.setAttribute("aria-expanded", String(!isExpanded));
@@ -194,8 +216,4 @@ siteNav.addEventListener("click", (event) => {
     menuToggle.setAttribute("aria-expanded", "false");
     siteNav.classList.remove("is-open");
   }
-});
-
-projectDialog.addEventListener("click", (event) => {
-  if (event.target === projectDialog) projectDialog.close();
 });
