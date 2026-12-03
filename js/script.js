@@ -84,6 +84,7 @@ const projectDialog = document.querySelector("#project-dialog");
 const dialogContent = document.querySelector("#dialog-content");
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector("#site-nav");
+const themeToggle = document.querySelector("#theme-toggle");
 const documentDialog = document.querySelector("#document-dialog");
 const documentDialogTitle = document.querySelector("#document-dialog-title");
 const documentDialogClose = document.querySelector("#document-dialog-close");
@@ -126,12 +127,12 @@ function renderProjectCard(project) {
   return card;
 }
 
-function appendDetail(container, heading, text) {
-  if (!text) return;
-  const section = createElement("section", "dialog-section");
+function createDetail(heading, text, className = "") {
+  if (!text) return null;
+  const section = createElement("section", `dialog-section ${className}`.trim());
   section.append(createElement("h3", "", heading));
   section.append(createElement("p", "", text));
-  container.append(section);
+  return section;
 }
 
 function openProject(project) {
@@ -148,38 +149,99 @@ function openProject(project) {
   topline.append(headingGroup, closeButton);
   dialogContent.append(topline);
 
+  const hero = createElement("section", "dialog-hero");
   const image = createElement("img", "dialog-project-image");
   image.src = project.image;
   image.alt = `Imagen del proyecto ${project.title}`;
-  dialogContent.append(image);
+  const heroCopy = createElement("div", "dialog-hero-copy");
+  heroCopy.append(createElement("p", "dialog-overline", "Resumen del proyecto"));
+  heroCopy.append(createElement("p", "dialog-lead", project.summary));
+  hero.append(image, heroCopy);
+  dialogContent.append(hero);
 
-  appendDetail(dialogContent, "Contexto", project.context);
-  appendDetail(dialogContent, "Necesidad", project.challenge);
-  appendDetail(dialogContent, "Objetivo", project.objective);
-  appendDetail(dialogContent, "Solución", project.solution);
-  appendDetail(dialogContent, "Mi participación", project.contribution);
+  const sections = [
+    createDetail("Contexto", project.context),
+    createDetail("Desafío", project.challenge),
+    createDetail("Objetivo", project.objective),
+    createDetail("Solución", project.solution, "dialog-section-featured"),
+    createDetail("Mi participación", project.contribution),
+    createDetail("Aprendizajes", project.learning)
+  ].filter(Boolean);
 
   if (project.architecture) {
-    const section = createElement("section", "dialog-section");
+    const section = createElement("section", "dialog-section dialog-flow-section");
     section.append(createElement("h3", "", "Flujo de información"));
     const flow = createElement("ol", "dialog-flow");
     project.architecture.forEach((step) => flow.append(createElement("li", "", step)));
     section.append(flow);
-    dialogContent.append(section);
+    sections.push(section);
   }
 
-  appendDetail(dialogContent, "Aprendizajes", project.learning);
-
-  const technologySection = createElement("section", "dialog-section");
+  const technologySection = createElement("section", "dialog-section dialog-tech-section");
   technologySection.append(createElement("h3", "", "Tecnologías"));
   appendProjectTags(technologySection, project.technologies);
-  dialogContent.append(technologySection);
+  sections.push(technologySection);
+
+  const details = createElement("div", "dialog-details");
+  const columns = [
+    createElement("div", "dialog-column"),
+    createElement("div", "dialog-column")
+  ];
+  const columnHeights = [0, 0];
+  const separateTechnologyColumn = project.architecture || project.category === "Machine Learning";
+
+  sections.forEach((section, index) => {
+    section.style.order = String(index);
+    const columnIndex = separateTechnologyColumn && section.classList.contains("dialog-tech-section")
+      ? 1
+      : index === sections.length - 1
+        ? 0
+        : columnHeights[0] <= columnHeights[1] ? 0 : 1;
+    columns[columnIndex].append(section);
+    columnHeights[columnIndex] += section.textContent.length;
+  });
+
+  details.append(...columns);
+  dialogContent.append(details);
 
   projectDialog.showModal();
   closeButton.focus();
 }
 
 projects.forEach((project) => projectGrid.append(renderProjectCard(project)));
+
+function getSavedTheme() {
+  try {
+    return localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark";
+  } catch (error) {
+    console.warn("Could not read the saved color theme.", error);
+    return "dark";
+  }
+}
+
+function setTheme(theme) {
+  const isLight = theme === "light";
+  document.documentElement.dataset.theme = theme;
+  themeToggle.setAttribute("aria-pressed", String(isLight));
+  const nextThemeLabel = isLight ? "Cambiar al modo oscuro" : "Cambiar al modo claro";
+  themeToggle.setAttribute("aria-label", nextThemeLabel);
+  themeToggle.title = nextThemeLabel;
+  themeToggle.querySelector(".theme-toggle-label").textContent = nextThemeLabel;
+  document.querySelector('meta[name="theme-color"]').content = isLight ? "#f5f3fa" : "#0b1220";
+}
+
+setTheme(getSavedTheme());
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  setTheme(nextTheme);
+
+  try {
+    localStorage.setItem("portfolio-theme", nextTheme);
+  } catch (error) {
+    console.warn("Could not save the color theme preference.", error);
+  }
+});
 
 projectDialog.addEventListener("click", (event) => {
   if (event.target === projectDialog) projectDialog.close();
