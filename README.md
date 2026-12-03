@@ -10,7 +10,7 @@ Desde la carpeta del proyecto, inicia un servidor estático:
 python3 -m http.server 8001
 ```
 
-Abre <http://localhost:8001> en el navegador. Si el puerto 8001 ya está ocupado, cambia el número por otro disponible. Detén el servidor con `Ctrl+C`.
+Abre <https://nardy-condori-portfolio.onrender.com> en el navegador.
 
 ## Estructura
 
