@@ -248,6 +248,19 @@ projectDialog.addEventListener("click", (event) => {
 });
 
 document.querySelectorAll(".document-open[data-document-url]").forEach((button) => {
+  const certificateCard = button.closest(".certificate-card");
+  if (certificateCard) {
+    const preview = createElement("div", "certificate-preview");
+    const previewImage = createElement("img", "certificate-preview-image");
+    previewImage.src = button.dataset.documentUrl
+      .replace(/^assets\/documents\//, "assets/images/certificates/")
+      .replace(/\.pdf$/i, ".png");
+    previewImage.alt = `Certificado de ${button.dataset.documentTitle}`;
+    previewImage.loading = "lazy";
+    preview.append(previewImage);
+    certificateCard.prepend(preview);
+  }
+
   button.addEventListener("click", () => {
     const { documentUrl, documentTitle } = button.dataset;
     documentDialogTitle.textContent = documentTitle;

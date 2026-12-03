@@ -44,7 +44,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 400 1rem/1.7 "Figtree", sans-serif;
+  font: 400 .96rem/1.68 "Figtree", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -72,12 +72,12 @@ a {
 }
 
 .container {
-  width: min(1120px, calc(100% - 48px));
+  width: min(1280px, calc(100% - 64px));
   margin-inline: auto;
 }
 
 .section-shell {
-  padding-block: 72px;
+  padding-block: 64px;
 }
 
 .section-soft {
@@ -386,7 +386,7 @@ html[data-theme="light"] .theme-icon-moon {
 .hero {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(58px, 7vw, 92px) 68px;
+  padding-block: clamp(54px, 6vw, 78px) 60px;
   background:
     radial-gradient(ellipse at 80% 34%, rgb(167 139 250 / 17%), transparent 33%),
     radial-gradient(ellipse at 5% 100%, rgb(77 141 255 / 8%), transparent 36%),
@@ -455,7 +455,7 @@ h4 {
 .hero h1 {
   max-width: 700px;
   margin: 22px 0 20px;
-  font-size: clamp(3.1rem, 6.4vw, 5.6rem);
+  font-size: clamp(2.9rem, 5.8vw, 4.9rem);
   font-weight: 800;
   letter-spacing: -.075em;
   line-height: .98;
@@ -473,9 +473,9 @@ h4 {
   padding-left: 16px;
   border-left: 2px solid color-mix(in srgb, var(--accent) 65%, transparent);
   color: var(--muted);
-  font-size: clamp(1.04rem, 1.6vw, 1.22rem);
+  font-size: clamp(1rem, 1.45vw, 1.12rem);
   line-height: 1.7;
-  text-align: left;
+  text-align: justify;
 }
 
 .hero-actions {
@@ -625,13 +625,13 @@ h4 {
 }
 
 .section-heading {
-  max-width: 680px;
-  margin-bottom: 34px;
+  max-width: 760px;
+  margin-bottom: 30px;
 }
 
 .section-heading h2 {
   margin: 9px 0 12px;
-  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-size: clamp(1.8rem, 3.5vw, 2.7rem);
   letter-spacing: -.055em;
   line-height: 1.15;
 }
@@ -677,15 +677,15 @@ h4 {
   margin-bottom: 6px;
   color: var(--ink);
   font-family: "Bricolage Grotesque", sans-serif;
-  font-size: 1.03rem;
+  font-size: 1rem;
 }
 
 .purpose-note p {
   margin: 0;
   color: var(--muted);
-  font-size: .91rem;
+  font-size: .88rem;
   line-height: 1.6;
-  text-align: left;
+  text-align: justify;
 }
 
 .about-layout {
@@ -710,7 +710,7 @@ h4 {
     radial-gradient(ellipse at 100% 0%, rgb(167 139 250 / 12%), transparent 45%),
     var(--surface);
   color: var(--accent-soft);
-  font: 600 clamp(1.3rem, 2.4vw, 1.8rem)/1.45 "Bricolage Grotesque", sans-serif;
+  font: 600 clamp(1.2rem, 2.1vw, 1.6rem)/1.45 "Bricolage Grotesque", sans-serif;
   letter-spacing: -.035em;
   box-shadow: 0 12px 28px rgb(0 0 0 / 12%);
 }
@@ -727,8 +727,8 @@ h4 {
 .about-copy p {
   margin: 0;
   padding: 12px 0;
-  font-size: .93rem;
-  text-align: left;
+  font-size: .89rem;
+  text-align: justify;
 }
 
 .about-copy p + p {
@@ -737,6 +737,37 @@ h4 {
 
 .about-copy p:last-child {
   padding-bottom: 12px;
+}
+
+.about-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 12px;
+  margin-top: 5px;
+  padding: 13px 0 3px;
+  border-top: 1px solid var(--line);
+  font-size: .82rem;
+}
+
+.about-contact-label {
+  color: var(--muted);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.about-contact a {
+  color: var(--accent-soft);
+  font-weight: 600;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.about-contact a:hover {
+  color: var(--accent);
 }
 
 .interests-block {
@@ -908,7 +939,7 @@ h4 {
   color: var(--hobbies-muted);
   font-size: .87rem;
   line-height: 1.65;
-  text-align: left;
+  text-align: justify;
 }
 
 .career-plan-heading {
@@ -1108,7 +1139,56 @@ h4 {
 }
 
 .certificate-card {
-  min-height: 180px;
+  min-height: 330px;
+  overflow: hidden;
+  padding: 0;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.certificate-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  box-shadow: var(--shadow);
+}
+
+.certificate-preview {
+  display: flex;
+  width: 100%;
+  height: clamp(180px, 20vw, 230px);
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.certificate-preview-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin-inline: auto;
+  object-fit: contain;
+  object-position: center center;
+  background: #fff;
+}
+
+.certificate-card h3,
+.certificate-card p,
+.certificate-card .document-open {
+  margin-right: 16px;
+  margin-left: 16px;
+}
+
+.certificate-card h3 {
+  margin-top: 15px;
+}
+
+.certificate-card .document-open {
+  margin-bottom: 16px;
+  align-self: flex-start;
 }
 
 .info-panel {
@@ -1508,7 +1588,7 @@ h4 {
   color: var(--muted);
   font-size: .84rem;
   line-height: 1.6;
-  text-align: left;
+  text-align: justify;
 }
 
 .soft-example {
@@ -1547,7 +1627,7 @@ h4 {
   color: var(--muted);
   font-size: .9rem;
   line-height: 1.65;
-  text-align: left;
+  text-align: justify;
 }
 
 .annex-grid {
@@ -1626,7 +1706,7 @@ h4 {
 
 .annex-card .recognition-item p {
   margin: 0;
-  text-align: left;
+  text-align: justify;
 }
 
 .site-footer {
@@ -1827,7 +1907,7 @@ h4 {
   color: var(--ink);
   font-size: .9rem;
   line-height: 1.55;
-  text-align: left;
+  text-align: justify;
 }
 
 .dialog-project-image {
@@ -1895,7 +1975,7 @@ h4 {
   color: var(--muted);
   font-size: .8rem;
   line-height: 1.5;
-  text-align: left;
+  text-align: justify;
 }
 
 .dialog-flow {
@@ -2042,8 +2122,12 @@ h4 {
     width: 100%;
   }
 
+  .certificate-card .document-open {
+    width: calc(100% - 32px);
+  }
+
   .container {
-    width: min(100% - 36px, 560px);
+    width: min(100% - 32px, 680px);
   }
 
   .section-shell {
@@ -2094,7 +2178,7 @@ h4 {
 
   .hero h1 {
     margin-top: 18px;
-    font-size: clamp(2.8rem, 11vw, 4.2rem);
+    font-size: clamp(2.55rem, 10vw, 3.8rem);
   }
 
   .hero-portrait {
